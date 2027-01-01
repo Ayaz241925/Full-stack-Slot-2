@@ -1,0 +1,173 @@
+{
+  "selected": "logistic",
+  "model": "ayaz-seam-model-v1",
+  "heldOut": {
+    "constant": {
+      "n": 540,
+      "brier": 0.24367681755829698,
+      "calibration": [
+        {
+          "from": 0,
+          "to": 0.2,
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "from": 0.2,
+          "to": 0.4,
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "from": 0.4,
+          "to": 0.6,
+          "n": 540,
+          "predicted": 0.43629629629629263,
+          "observed": 0.4185185185185185
+        },
+        {
+          "from": 0.6,
+          "to": 0.8,
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "from": 0.8,
+          "to": 1,
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        }
+      ]
+    },
+    "logistic": {
+      "n": 540,
+      "brier": 0.15962454833933823,
+      "calibration": [
+        {
+          "from": 0,
+          "to": 0.2,
+          "n": 145,
+          "predicted": 0.10304167448507846,
+          "observed": 0.06896551724137931
+        },
+        {
+          "from": 0.2,
+          "to": 0.4,
+          "n": 122,
+          "predicted": 0.2985594119773782,
+          "observed": 0.26229508196721313
+        },
+        {
+          "from": 0.4,
+          "to": 0.6,
+          "n": 99,
+          "predicted": 0.49439697625145695,
+          "observed": 0.48484848484848486
+        },
+        {
+          "from": 0.6,
+          "to": 0.8,
+          "n": 93,
+          "predicted": 0.6982208460675878,
+          "observed": 0.7096774193548387
+        },
+        {
+          "from": 0.8,
+          "to": 1,
+          "n": 81,
+          "predicted": 0.8889216761733935,
+          "observed": 0.8641975308641975
+        }
+      ]
+    },
+    "tree": {
+      "n": 540,
+      "brier": 0.17900553659898685,
+      "calibration": [
+        {
+          "from": 0,
+          "to": 0.2,
+          "n": 171,
+          "predicted": 0.12271271344712992,
+          "observed": 0.13450292397660818
+        },
+        {
+          "from": 0.2,
+          "to": 0.4,
+          "n": 69,
+          "predicted": 0.2877623954910438,
+          "observed": 0.36231884057971014
+        },
+        {
+          "from": 0.4,
+          "to": 0.6,
+          "n": 110,
+          "predicted": 0.4555098915968484,
+          "observed": 0.37272727272727274
+        },
+        {
+          "from": 0.6,
+          "to": 0.8,
+          "n": 123,
+          "predicted": 0.6737766246030908,
+          "observed": 0.6341463414634146
+        },
+        {
+          "from": 0.8,
+          "to": 1,
+          "n": 67,
+          "predicted": 0.9105567512446149,
+          "observed": 0.8805970149253731
+        }
+      ]
+    }
+  },
+  "operationalBrier": 0.15962454833933823,
+  "difference": 0,
+  "worstSession": {
+    "batch": 113,
+    "n": 18,
+    "brier": 0.21825915878626503,
+    "calibration": [
+      {
+        "from": 0,
+        "to": 0.2,
+        "n": 5,
+        "predicted": 0.11151953440003096,
+        "observed": 0
+      },
+      {
+        "from": 0.2,
+        "to": 0.4,
+        "n": 3,
+        "predicted": 0.3234377765524311,
+        "observed": 1
+      },
+      {
+        "from": 0.4,
+        "to": 0.6,
+        "n": 3,
+        "predicted": 0.44315060434956566,
+        "observed": 1
+      },
+      {
+        "from": 0.6,
+        "to": 0.8,
+        "n": 3,
+        "predicted": 0.6940723893051453,
+        "observed": 0.6666666666666666
+      },
+      {
+        "from": 0.8,
+        "to": 1,
+        "n": 4,
+        "predicted": 0.885828145656629,
+        "observed": 0.75
+      }
+    ]
+  }
+}

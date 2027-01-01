@@ -103,7 +103,7 @@
       },
       "targets": [
         {
-          "expr": "up{folio=\"palimpsest\"}",
+          "expr": "up{job=\"palimpsest\"}",
           "refId": "A"
         }
       ]
@@ -124,7 +124,70 @@
       },
       "targets": [
         {
-          "expr": "process_resident_memory_bytes{folio=\"palimpsest\"}",
+          "expr": "process_resident_memory_bytes{job=\"palimpsest\"}",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "type": "timeseries",
+      "title": "Per-replica traffic",
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "evidence"
+      },
+      "targets": [
+        {
+          "expr": "sum by(instance)(rate(palimpsest_http_seconds_count[2m]))",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "type": "timeseries",
+      "title": "Cache hit ratio",
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "evidence"
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(palimpsest_cache_reads_total{result=\"hit\"}[2m])) / clamp_min(sum(rate(palimpsest_cache_reads_total[2m])),0.000001)",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "type": "timeseries",
+      "title": "HTTP failure ratio",
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "evidence"
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(palimpsest_http_seconds_count{status=~\"5..\"}[2m])) / clamp_min(sum(rate(palimpsest_http_seconds_count[2m])),0.000001)",
           "refId": "A"
         }
       ]

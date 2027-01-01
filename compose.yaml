@@ -1,6 +1,6 @@
+name: palimpsest-ayaz
 x-api: &api
-  image: ${IMAGE:-palimpsest:local}
-  build: .
+  image: ${IMAGE:-palimpsest-ayaz:local}
   environment:
     DATABASE_URL: postgres://evidence:${DB_PASSWORD:?}@db:5432/evidence
     REDIS_URL: redis://cache:6379
@@ -34,24 +34,26 @@ services:
       retries: 30
   cache:
     image: redis:7-alpine
-  east: *api
+  east:
+    <<: *api
+    build: .
   west: *api
   edge:
     image: nginx:alpine
-    ports: ["127.0.0.1:8080:80"]
+    ports: ["127.0.0.1:${EDGE_PORT:-18082}:80"]
     volumes: ["./ops/nginx.conf:/etc/nginx/conf.d/default.conf:ro"]
     depends_on:
       east: {condition: service_healthy}
       west: {condition: service_healthy}
   prometheus:
     image: prom/prometheus:v3.5.0
-    volumes: ["./ops/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
-    ports: ["127.0.0.1:9090:9090"]
+    volumes: ["./ops/prometheus.yml:/etc/prometheus/prometheus.yml:ro", "./ops/alerts.yml:/etc/prometheus/alerts.yml:ro"]
+    ports: ["127.0.0.1:${PROM_PORT:-19091}:9090"]
   grafana:
     image: grafana/grafana:12.1.0
     environment:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?}
-    ports: ["127.0.0.1:3100:3000"]
+    ports: ["127.0.0.1:${GRAFANA_PORT:-13101}:3000"]
     volumes:
       - ./ops/datasource.yml:/etc/grafana/provisioning/datasources/evidence.yml:ro
       - ./ops/dashboard.yml:/etc/grafana/provisioning/dashboards/evidence.yml:ro

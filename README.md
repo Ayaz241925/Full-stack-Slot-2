@@ -60,13 +60,13 @@ Use separate databases per collection. Return to the Flood Depositions by cleari
 Use Docker with Compose v2. In a fresh working copy run these commands.
 
     node scripts/setup.cjs
-    docker build -t palimpsest:local .
+    docker build -t palimpsest-ayaz:local .
     docker compose up --no-build -d --wait
     docker compose ps
 
-Setup generates an untracked .env file once. Use its role passwords for the network profile. The NGINX address is http://127.0.0.1:8080/. The two services use PostgreSQL and Redis. Open Grafana at http://127.0.0.1:3100/ using admin and GRAFANA_PASSWORD. Open the Palimpsest dashboard. Prometheus runs at http://127.0.0.1:9090/. PostgreSQL runs ops/schema.sql when its named volume is first created. Stop the stack with docker compose down to retain the database.
+Setup generates an untracked .env file once. Use its role passwords for the network profile. The NGINX address is http://127.0.0.1:18082/. The two services use PostgreSQL and Redis. Open Grafana at http://127.0.0.1:13101/ using admin and GRAFANA_PASSWORD. Open the Palimpsest dashboard. Prometheus runs at http://127.0.0.1:19091/. PostgreSQL runs ops/schema.sql when its named volume is first created. Stop the stack with docker compose down to retain the database.
 
-Set BASE_URL to http://127.0.0.1:8080 using export BASE_URL=http://127.0.0.1:8080 in bash or $env:BASE_URL="http://127.0.0.1:8080" in PowerShell. Run network clients as follows.
+Set BASE_URL to http://127.0.0.1:18082 using export BASE_URL=http://127.0.0.1:18082 in bash or $env:BASE_URL="http://127.0.0.1:18082" in PowerShell. Run network clients as follows.
 
     node --env-file=.env scripts/rehearsal.cjs
     node --env-file=.env scripts/field.cjs

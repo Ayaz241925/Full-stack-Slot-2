@@ -1,0 +1,50 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> palimpsest-archive@1.0.0 test
+> node --test tests/*.test.cjs
+
+✔ edge (0.883046ms)
+✔ different colours (0.187192ms)
+✔ unknown (0.086161ms)
+✔ range (0.102153ms)
+✔ opening account (0.110575ms)
+✔ start (0.360738ms)
+✔ inspection catalogue (0.186333ms)
+✔ inspect (0.711472ms)
+✔ list verifier and bitset engine agree (15.229695ms)
+✔ opening has 32 worlds (2.538181ms)
+✔ 16 denials (0.265644ms)
+✔ 16 affirmations (0.269811ms)
+✔ 4 transcription pairs (0.55373ms)
+✔ 256 opposing pairs (1.934752ms)
+✔ T4 yes reduces to eight (0.288447ms)
+✔ T4 and T5 decisive (0.901426ms)
+✔ minimal proof T4 and T5 (0.395839ms)
+✔ before cannot cross rows (0.466891ms)
+✔ exterior unknown cannot join (1.147067ms)
+✔ constant model cannot change count (0.304698ms)
+✔ constant physical denial weight (0.599146ms)
+✔ blank leaves population unchanged (2.465642ms)
+✔ blank consumes N1 patch (0.322346ms)
+✔ pending consumes shared patch (0.120343ms)
+✔ planner equal to independent exhaustive budget two (21.039693ms)
+✔ exact budget four preferred T6 (16.515055ms)
+✔ curator spends one credit (1.431541ms)
+✔ examiner cannot open (0.880048ms)
+✔ bad action payload refused (0.490857ms)
+✔ one pending action only (1.155084ms)
+✔ incorrect inspection refused (0.581621ms)
+✔ one blank maximum (0.689838ms)
+✔ blank uncorrectable (0.34448ms)
+✔ revision requires opposite answer (2.939807ms)
+✔ revision preserves budget (0.979806ms)
+✔ published immutable (0.313856ms)
+✔ Ash conflict and corrected result (96.903997ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 865.379735

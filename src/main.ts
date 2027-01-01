@@ -117,18 +117,32 @@ class ConsoleApi {
     @Param("id") id: string,
     @Query("at") at?: string,
     @Query("omit") omit?: string,
+    @Query("ranking") ranking?: string,
   ) {
     const s = await this.ledger.read(
       id,
       at === undefined ? undefined : Number(at),
     );
-    return analyse(s.readings.filter((r: Reading) => r.test !== omit));
+    return analyse(
+      s.readings.filter((r: Reading) => r.test !== omit),
+      ranking,
+    );
   }
   @Post("folio/:id/check") async check(
     @Param("id") id: string,
     @Body() input: { key: string },
+    @Query("at") at?: string,
   ) {
-    const s = await this.ledger.read(id);
+    if (
+      !input ||
+      typeof input.key !== "string" ||
+      Object.keys(input).some((k) => k !== "key")
+    )
+      throw new BadRequestException("Invalid arrangement payload");
+    const s = await this.ledger.read(
+      id,
+      at === undefined ? undefined : Number(at),
+    );
     return inspect(input.key, s.readings);
   }
   @Get("folio/:id") state(@Param("id") id: string, @Query("at") at?: string) {

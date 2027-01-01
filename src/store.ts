@@ -72,26 +72,38 @@ export class Ledger {
       .find({ where: { folio: id }, order: { version: "ASC" } });
   }
   async read(id: string, cut?: number) {
-    const k = "folio:" + id;
-    const cached = cache?.isReady ? await cache.get(k).catch(() => null) : null;
-    if (cached) {
-      hits.inc({ result: "hit" });
-      return JSON.parse(cached);
+    const current =
+      (await db.getRepository(Folio).findOneBy({ id }))?.state ?? opening();
+    if (
+      cut !== undefined &&
+      (!Number.isInteger(cut) || cut < 0 || cut > current.version)
+    )
+      throw new BadRequestException("Unknown version");
+    // Always establish the authoritative version before choosing a cache key.
+    const v = cut ?? current.version;
+    const state =
+      v === current.version
+        ? current
+        : v === 0
+          ? opening()
+          : (
+              await db
+                .getRepository(Decision)
+                .findOneBy({ folio: id, version: v })
+            )?.snapshot;
+    if (!state) throw new BadRequestException("Unknown historical version");
+    const checked = view(state);
+    const k = ["archive", id, v, state.catalogue, state.model].join(":");
+    if (cache?.isReady) {
+      const saved = await cache.get(k).catch(() => null);
+      if (saved) {
+        hits.inc({ result: "hit" });
+        return JSON.parse(saved);
+      }
+      await cache.set(k, JSON.stringify(checked), { EX: 25 }).catch(() => null);
     }
     hits.inc({ result: "miss" });
-    let state =
-      (await db.getRepository(Folio).findOneBy({ id }))?.state ?? opening();
-    if (cut !== undefined) {
-      if (!Number.isInteger(cut) || cut < 0 || cut > state.version)
-        throw new BadRequestException("Unknown version");
-      state =
-        (await this.events(id)).filter((e) => e.version <= cut).at(-1)
-          ?.snapshot ?? opening();
-    }
-    const data = view(state);
-    if (cache?.isReady)
-      await cache.set(k, JSON.stringify(data), { EX: 20 }).catch(() => null);
-    return data;
+    return checked;
   }
   async apply(id: string, c: Command, actor: string) {
     const run = () =>
@@ -109,9 +121,20 @@ export class Ledger {
         const journal = manager.getRepository(Decision);
         const prev = await journal.findOneBy({ folio: id, key: c.key });
         if (prev) {
-          if (prev.actor !== actor || prev.command.action !== c.action)
-            throw new ConflictException("Key taken");
-          return view(folio.state);
+          const meaning = (command: Command) => [
+            command.key,
+            command.version,
+            command.action,
+            command.test ?? null,
+            command.answer ?? null,
+            command.reason ?? null,
+          ];
+          if (
+            prev.actor !== actor ||
+            JSON.stringify(meaning(prev.command)) !== JSON.stringify(meaning(c))
+          )
+            throw new ConflictException("Reused key differs");
+          return { body: view(prev.snapshot), committed: false };
         }
         folio.state = decide(folio.state, c, actor);
         await repo.save(folio);
@@ -124,7 +147,7 @@ export class Ledger {
           snapshot: folio.state,
           at: new Date().toISOString(),
         });
-        return view(folio.state);
+        return { body: view(folio.state), committed: true };
       });
     const op = url ? run() : this.tail.then(run);
     if (!url)
@@ -132,9 +155,8 @@ export class Ledger {
         () => {},
         () => {},
       );
-    const state = await op;
-    commits.inc({ action: c.action });
-    if (cache?.isReady) await cache.del("folio:" + id).catch(() => null);
-    return state;
+    const answer = await op;
+    if (answer.committed) commits.inc({ action: c.action });
+    return answer.body;
   }
 }
