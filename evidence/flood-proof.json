@@ -1,0 +1,13 @@
+{
+  "total": 4,
+  "denied": 0,
+  "affirmed": 4,
+  "distinctTranscriptions": 1,
+  "keys": [
+    "A+.W+.E+.N+.O+.G+/B+.Q+.D+.I+.P+.H+",
+    "A+.W+.E+.N+.O+.H+/B+.Q+.D+.I+.P+.G+",
+    "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+",
+    "A+.W+.E-.N+.O+.H+/B+.Q+.D+.I+.P+.G+"
+  ],
+  "elapsedMs": 15.790759999999992
+}

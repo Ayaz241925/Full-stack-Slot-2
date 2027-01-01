@@ -1,0 +1,21 @@
+ayaz-hearing-1798783971964 Published 7
+{
+  "passed": 15,
+  "checks": [
+    "missing token denied",
+    "examiner cannot open",
+    "unknown field rejected",
+    "open v1",
+    "authorise v2",
+    "record v3",
+    "retry returns original state",
+    "reused key meaning changed",
+    "historical pending",
+    "live protected from historical",
+    "unavailable version refused",
+    "only one concurrent command accepted",
+    "journal has single event",
+    "hearing published",
+    "seven decisions"
+  ]
+}

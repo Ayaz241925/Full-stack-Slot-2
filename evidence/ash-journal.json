@@ -1,0 +1,332 @@
+[
+  {
+    "seq": 1,
+    "folio": "ayaz-ash-demo",
+    "version": 1,
+    "actor": "curator",
+    "key": "ea28360e-383a-4952-ab2d-2acd22eacd17",
+    "command": {
+      "key": "ea28360e-383a-4952-ab2d-2acd22eacd17",
+      "version": 0,
+      "action": "open"
+    },
+    "snapshot": {
+      "phase": "Study",
+      "version": 1,
+      "pending": "",
+      "budget": 3,
+      "readings": [],
+      "catalogue": "0eba834c6de545a9",
+      "model": "49e5ddc16bcc7e83"
+    },
+    "at": "2027-01-01T06:13:17.147Z"
+  },
+  {
+    "seq": 2,
+    "folio": "ayaz-ash-demo",
+    "version": 2,
+    "actor": "curator",
+    "key": "412fc51c-aca0-4af2-935e-0780d59d8911",
+    "command": {
+      "key": "412fc51c-aca0-4af2-935e-0780d59d8911",
+      "version": 1,
+      "action": "authorise",
+      "test": "L1"
+    },
+    "snapshot": {
+      "phase": "Pending",
+      "version": 2,
+      "pending": "L1",
+      "budget": 2,
+      "readings": [],
+      "catalogue": "0eba834c6de545a9",
+      "model": "49e5ddc16bcc7e83"
+    },
+    "at": "2027-01-01T06:13:17.170Z"
+  },
+  {
+    "seq": 3,
+    "folio": "ayaz-ash-demo",
+    "version": 3,
+    "actor": "examiner",
+    "key": "d477fe26-eada-4708-b71c-2dc8b414fbc5",
+    "command": {
+      "key": "d477fe26-eada-4708-b71c-2dc8b414fbc5",
+      "version": 2,
+      "action": "record",
+      "test": "L1",
+      "answer": "yes"
+    },
+    "snapshot": {
+      "phase": "Study",
+      "version": 3,
+      "pending": "",
+      "budget": 2,
+      "readings": [
+        {
+          "test": "L1",
+          "answer": "yes",
+          "revision": 1
+        }
+      ],
+      "catalogue": "0eba834c6de545a9",
+      "model": "49e5ddc16bcc7e83"
+    },
+    "at": "2027-01-01T06:13:17.182Z"
+  },
+  {
+    "seq": 4,
+    "folio": "ayaz-ash-demo",
+    "version": 4,
+    "actor": "curator",
+    "key": "877cf3eb-cdf3-44cc-8b3b-e21e14f6493f",
+    "command": {
+      "key": "877cf3eb-cdf3-44cc-8b3b-e21e14f6493f",
+      "version": 3,
+      "action": "authorise",
+      "test": "L2"
+    },
+    "snapshot": {
+      "phase": "Pending",
+      "version": 4,
+      "pending": "L2",
+      "budget": 1,
+      "readings": [
+        {
+          "test": "L1",
+          "answer": "yes",
+          "revision": 1
+        }
+      ],
+      "catalogue": "0eba834c6de545a9",
+      "model": "49e5ddc16bcc7e83"
+    },
+    "at": "2027-01-01T06:13:17.195Z"
+  },
+  {
+    "seq": 5,
+    "folio": "ayaz-ash-demo",
+    "version": 5,
+    "actor": "examiner",
+    "key": "9c03fb3d-34cd-4de0-82c9-2d22d38b2573",
+    "command": {
+      "key": "9c03fb3d-34cd-4de0-82c9-2d22d38b2573",
+      "version": 4,
+      "action": "record",
+      "test": "L2",
+      "answer": "yes"
+    },
+    "snapshot": {
+      "phase": "Study",
+      "version": 5,
+      "pending": "",
+      "budget": 1,
+      "readings": [
+        {
+          "test": "L1",
+          "answer": "yes",
+          "revision": 1
+        },
+        {
+          "test": "L2",
+          "answer": "yes",
+          "revision": 1
+        }
+      ],
+      "catalogue": "0eba834c6de545a9",
+      "model": "49e5ddc16bcc7e83"
+    },
+    "at": "2027-01-01T06:13:17.206Z"
+  },
+  {
+    "seq": 6,
+    "folio": "ayaz-ash-demo",
+    "version": 6,
+    "actor": "curator",
+    "key": "3a3c7049-c215-4755-80e8-35e04d7c641b",
+    "command": {
+      "key": "3a3c7049-c215-4755-80e8-35e04d7c641b",
+      "version": 5,
+      "action": "authorise",
+      "test": "L3"
+    },
+    "snapshot": {
+      "phase": "Pending",
+      "version": 6,
+      "pending": "L3",
+      "budget": 0,
+      "readings": [
+        {
+          "test": "L1",
+          "answer": "yes",
+          "revision": 1
+        },
+        {
+          "test": "L2",
+          "answer": "yes",
+          "revision": 1
+        }
+      ],
+      "catalogue": "0eba834c6de545a9",
+      "model": "49e5ddc16bcc7e83"
+    },
+    "at": "2027-01-01T06:13:17.215Z"
+  },
+  {
+    "seq": 7,
+    "folio": "ayaz-ash-demo",
+    "version": 7,
+    "actor": "examiner",
+    "key": "a473a3d3-8f5f-407a-b5e8-0db34699dcf0",
+    "command": {
+      "key": "a473a3d3-8f5f-407a-b5e8-0db34699dcf0",
+      "version": 6,
+      "action": "record",
+      "test": "L3",
+      "answer": "no"
+    },
+    "snapshot": {
+      "phase": "Study",
+      "version": 7,
+      "pending": "",
+      "budget": 0,
+      "readings": [
+        {
+          "test": "L1",
+          "answer": "yes",
+          "revision": 1
+        },
+        {
+          "test": "L2",
+          "answer": "yes",
+          "revision": 1
+        },
+        {
+          "test": "L3",
+          "answer": "no",
+          "revision": 1
+        }
+      ],
+      "catalogue": "0eba834c6de545a9",
+      "model": "49e5ddc16bcc7e83"
+    },
+    "at": "2027-01-01T06:13:17.224Z"
+  },
+  {
+    "seq": 8,
+    "folio": "ayaz-ash-demo",
+    "version": 8,
+    "actor": "examiner",
+    "key": "95e980dd-6a4b-4445-923d-fbf4e2f0544c",
+    "command": {
+      "key": "95e980dd-6a4b-4445-923d-fbf4e2f0544c",
+      "version": 7,
+      "action": "revise",
+      "test": "L3",
+      "answer": "yes",
+      "reason": "Second reading of the archived image."
+    },
+    "snapshot": {
+      "phase": "Study",
+      "version": 8,
+      "pending": "",
+      "budget": 0,
+      "readings": [
+        {
+          "test": "L1",
+          "answer": "yes",
+          "revision": 1
+        },
+        {
+          "test": "L2",
+          "answer": "yes",
+          "revision": 1
+        },
+        {
+          "test": "L3",
+          "answer": "yes",
+          "revision": 2
+        }
+      ],
+      "catalogue": "0eba834c6de545a9",
+      "model": "49e5ddc16bcc7e83"
+    },
+    "at": "2027-01-01T06:13:17.230Z"
+  },
+  {
+    "seq": 9,
+    "folio": "ayaz-ash-demo",
+    "version": 9,
+    "actor": "curator",
+    "key": "ac73d1a2-b234-446c-9ac6-634e086297c4",
+    "command": {
+      "key": "ac73d1a2-b234-446c-9ac6-634e086297c4",
+      "version": 8,
+      "action": "submit"
+    },
+    "snapshot": {
+      "phase": "Review",
+      "version": 9,
+      "pending": "",
+      "budget": 0,
+      "readings": [
+        {
+          "test": "L1",
+          "answer": "yes",
+          "revision": 1
+        },
+        {
+          "test": "L2",
+          "answer": "yes",
+          "revision": 1
+        },
+        {
+          "test": "L3",
+          "answer": "yes",
+          "revision": 2
+        }
+      ],
+      "catalogue": "0eba834c6de545a9",
+      "model": "49e5ddc16bcc7e83"
+    },
+    "at": "2027-01-01T06:13:17.239Z"
+  },
+  {
+    "seq": 10,
+    "folio": "ayaz-ash-demo",
+    "version": 10,
+    "actor": "historian",
+    "key": "1567d901-1e32-44d3-9407-cba8d1228c13",
+    "command": {
+      "key": "1567d901-1e32-44d3-9407-cba8d1228c13",
+      "version": 9,
+      "action": "publish"
+    },
+    "snapshot": {
+      "phase": "Published",
+      "version": 10,
+      "pending": "",
+      "budget": 0,
+      "readings": [
+        {
+          "test": "L1",
+          "answer": "yes",
+          "revision": 1
+        },
+        {
+          "test": "L2",
+          "answer": "yes",
+          "revision": 1
+        },
+        {
+          "test": "L3",
+          "answer": "yes",
+          "revision": 2
+        }
+      ],
+      "catalogue": "0eba834c6de545a9",
+      "model": "49e5ddc16bcc7e83"
+    },
+    "at": "2027-01-01T06:13:17.250Z"
+  }
+]

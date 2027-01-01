@@ -77,3 +77,7 @@ Set BASE_URL to http://127.0.0.1:18082 using export BASE_URL=http://127.0.0.1:18
 Retain .github when importing the repository. GitHub Actions uses GHCR on main. Use a private repository with package publishing permission. Configure the archive environment with approvals and an isolated trusted Linux runner labelled palimpsest with Docker Compose, curl and registry pull access. RELEASE_DIR points to a private directory outside the checkout with a separately generated .env. Set ENABLE_RELEASE to yes only on the intended repository. The script uses the palimpsest Compose project and the local ports above.
 
 Use an isolated lab environment. Exclude private credentials, access tokens, development databases and dependency folders from submissions.
+
+## Independent implementation — Ayaz 241925
+Run `npm run train`, `npm run build`, `npm run evaluate`, and `npm test`. Independent physical checker: `node scripts/verify.cjs data/flood.json`. Local API test: `node scripts/service-test.cjs` with the application running. Browser test: `python scripts/browser-check.py` with Playwright and Chromium.
+See [Windows and Docker guide](docs/Run-Windows.md), [engineering record](docs/Engineering.md), and [actual results](docs/Results.md). Evidence from the cloud local SQL.js environment is not a claim of distributed deployment.

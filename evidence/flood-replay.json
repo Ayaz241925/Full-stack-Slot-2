@@ -1,0 +1,235 @@
+{
+  "phase": "Published",
+  "version": 7,
+  "pending": "",
+  "budget": 1,
+  "readings": [
+    {
+      "test": "T4",
+      "answer": "yes",
+      "revision": 1
+    },
+    {
+      "test": "T5",
+      "answer": "no",
+      "revision": 1
+    }
+  ],
+  "catalogue": "167600ea3a2f66c4",
+  "model": "49e5ddc16bcc7e83",
+  "finding": {
+    "negative": 0,
+    "positive": 4,
+    "total": 4,
+    "pairs": 0,
+    "verdict": "Affirmed",
+    "transcriptions": 1,
+    "confidence": 0,
+    "candidates": [
+      {
+        "key": "A+.W+.E+.N+.O+.H+/B+.Q+.D+.I+.P+.G+",
+        "score": -2.7116762237824226,
+        "denied": false,
+        "lines": [
+          "At dawn, the warden did not order the gates opened.",
+          "At dusk, the queen did indeed order the gates opened."
+        ]
+      },
+      {
+        "key": "A+.W+.E-.N+.O+.H+/B+.Q+.D+.I+.P+.G+",
+        "score": -2.7116762237824226,
+        "denied": false,
+        "lines": [
+          "At dawn, the warden did not order the gates opened.",
+          "At dusk, the queen did indeed order the gates opened."
+        ]
+      },
+      {
+        "key": "A+.W+.E+.N+.O+.G+/B+.Q+.D+.I+.P+.H+",
+        "score": -3.497643245473986,
+        "denied": false,
+        "lines": [
+          "At dawn, the warden did not order the gates opened.",
+          "At dusk, the queen did indeed order the gates opened."
+        ]
+      },
+      {
+        "key": "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+",
+        "score": -3.497643245473986,
+        "denied": false,
+        "lines": [
+          "At dawn, the warden did not order the gates opened.",
+          "At dusk, the queen did indeed order the gates opened."
+        ]
+      }
+    ],
+    "witnesses": {
+      "affirmed": {
+        "key": "A+.W+.E+.N+.O+.H+/B+.Q+.D+.I+.P+.G+",
+        "names": [
+          [
+            "A+",
+            "W+",
+            "E+",
+            "N+",
+            "O+",
+            "H+"
+          ],
+          [
+            "B+",
+            "Q+",
+            "D+",
+            "I+",
+            "P+",
+            "G+"
+          ]
+        ],
+        "denied": false,
+        "rejected": [
+          "Slate"
+        ],
+        "disagreements": [
+          {
+            "box": "Slate",
+            "yes": true,
+            "kind": "same",
+            "a": "N",
+            "b": "G"
+          }
+        ],
+        "seams": [
+          {
+            "from": "A",
+            "to": "W",
+            "ink": 38,
+            "fibres": 65,
+            "gap": 14,
+            "p": 0.38805964507598
+          },
+          {
+            "from": "W",
+            "to": "E",
+            "ink": 83,
+            "fibres": 85,
+            "gap": 4,
+            "p": 0.9431767450200789
+          },
+          {
+            "from": "E",
+            "to": "N",
+            "ink": 95,
+            "fibres": 78,
+            "gap": 2,
+            "p": 0.9612818511233511
+          },
+          {
+            "from": "N",
+            "to": "O",
+            "ink": 92,
+            "fibres": 74,
+            "gap": 3,
+            "p": 0.9466374264020758
+          },
+          {
+            "from": "O",
+            "to": "H",
+            "ink": 73,
+            "fibres": 89,
+            "gap": 5,
+            "p": 0.9223211365574686
+          },
+          {
+            "from": "B",
+            "to": "Q",
+            "ink": 49,
+            "fibres": 49,
+            "gap": 14,
+            "p": 0.3611416633403294
+          },
+          {
+            "from": "Q",
+            "to": "D",
+            "ink": 84,
+            "fibres": 90,
+            "gap": 6,
+            "p": 0.9442081444184115
+          },
+          {
+            "from": "D",
+            "to": "I",
+            "ink": 95,
+            "fibres": 91,
+            "gap": 1,
+            "p": 0.9766248649536079
+          },
+          {
+            "from": "I",
+            "to": "P",
+            "ink": 67,
+            "fibres": 56,
+            "gap": 10,
+            "p": 0.6687434226736492
+          },
+          {
+            "from": "P",
+            "to": "G",
+            "ink": 99,
+            "fibres": 88,
+            "gap": 4,
+            "p": 0.9709418055149078
+          }
+        ],
+        "score": -2.7116762237824226,
+        "lines": [
+          "At dawn, the warden did not order the gates opened.",
+          "At dusk, the queen did indeed order the gates opened."
+        ],
+        "answers": {
+          "T1": "yes",
+          "T2": "no",
+          "T3": "no",
+          "T4": "yes",
+          "T5": "no",
+          "T6": "yes",
+          "T7": "no",
+          "T8": "yes",
+          "T9": "no"
+        }
+      }
+    },
+    "explanation": {
+      "smallest": [
+        "T4",
+        "T5"
+      ],
+      "withdraw": null,
+      "examined": [
+        {
+          "size": 0,
+          "tested": 1,
+          "kind": "proof"
+        },
+        {
+          "size": 1,
+          "tested": 2,
+          "kind": "proof"
+        },
+        {
+          "size": 2,
+          "tested": 1,
+          "kind": "proof"
+        }
+      ],
+      "openingCount": 32
+    },
+    "collectionVersion": "167600ea3a2f66c4",
+    "modelVersion": "ayaz-seam-model-v1"
+  },
+  "available": [],
+  "usedPatches": [
+    "N1",
+    "O1",
+    "Q1",
+    "O2"
+  ]
+}

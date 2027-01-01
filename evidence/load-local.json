@@ -1,0 +1,24 @@
+{
+  "hardware": {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "cores": 9,
+    "ram": 10451398656
+  },
+  "operations": 1000,
+  "clients": 20,
+  "warmup": 100,
+  "read": {
+    "n": 900,
+    "p50": 31.95054200000004,
+    "p95": 64.07222999999999
+  },
+  "write": {
+    "n": 100,
+    "p50": 71.86438800000008,
+    "p95": 174.379634
+  },
+  "throughput": 501.83791361048003,
+  "elapsedMs": 1992.6752700000002,
+  "failures": [],
+  "reconciledDecisions": 100
+}
